@@ -44,8 +44,6 @@ protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
-    static constexpr int DefaultVisibleRows = 8;
-
     void buildInterface();
     void updateDisplay();
     void updateList(const UsageReport& report);
@@ -56,7 +54,6 @@ private:
     void trackScreen(QScreen* screen);
     void scheduleScreenSync();
     void syncScreen();
-    void updateDetailFooter();
     void updateRate();
     void saveSettings();
     QVector<UsageTableRow> groupedRows(const UsageReport& report) const;
@@ -79,8 +76,6 @@ private:
     QMetaObject::Connection m_screenGeometryConnection;
     QMetaObject::Connection m_screenWorkAreaConnection;
     QAbstractButton* m_startup = nullptr;
-    QButtonGroup* m_detailButtons = nullptr;
-    QWidget* m_detailFooter = nullptr;
     QWidget* m_titleBar = nullptr;
     QWidget* m_summary = nullptr;
     QLabel* m_total = nullptr;
@@ -90,7 +85,6 @@ private:
     QListWidget* m_list = nullptr;
     QPixmap m_grain;
     QString m_expandedKey;
-    bool m_toolModels = false;
     bool m_glassEnabled = false;
     bool m_inSystemMove = false;
     bool m_brandHovered = false;

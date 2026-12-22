@@ -7,10 +7,8 @@
 struct AppSettings
 {
     bool burnRate = false;
-    bool projectModels = false;
-    bool fitWholeRows = true;
-    int periodIndex = 0;
-    int viewIndex = 0;
+    int periodIndex = 2;
+    int viewIndex = 1;
     QByteArray windowGeometry;
 
     static AppSettings load();

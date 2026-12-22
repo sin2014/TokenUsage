@@ -247,7 +247,7 @@ MainWindow::MainWindow(QWidget* parent)
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint
         | Qt::WindowMinimizeButtonHint | Qt::WindowCloseButtonHint);
     setAttribute(Qt::WA_TranslucentBackground);
-    resize(340, 600);
+    resize(340, 539);
     setMinimumSize(320, 360);
     setMaximumWidth(600);
     buildInterface();
@@ -491,9 +491,10 @@ void MainWindow::buildInterface()
     viewLayout->setSpacing(1);
     m_view = new QButtonGroup(this);
     const QStringList viewLabels{
-        QString::fromUtf8(u8"工具"), QString::fromUtf8(u8"模型"), QString::fromUtf8(u8"项目")};
+        QString::fromUtf8(u8"项目"), QString::fromUtf8(u8"工具"), QString::fromUtf8(u8"模型")};
     const QStringList viewIcons{
-        QStringLiteral("views/tool"), QStringLiteral("views/model"), QStringLiteral("views/project")};
+        QStringLiteral("views/project"), QStringLiteral("views/tool"), QStringLiteral("views/model")};
+    const int viewIds[]{2, 0, 1};
     for (int index = 0; index < viewLabels.size(); ++index)
     {
         auto* button = new QToolButton(viewFrame);
@@ -504,7 +505,7 @@ void MainWindow::buildInterface()
         button->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
         button->setFixedSize(46, 23);
         button->setCheckable(true);
-        m_view->addButton(button, index);
+        m_view->addButton(button, viewIds[index]);
         viewLayout->addWidget(button);
     }
     m_view->button(qBound(0, m_settings.viewIndex, 2))->setChecked(true);
@@ -533,24 +534,6 @@ void MainWindow::buildInterface()
     m_periods->button(qBound(0, m_settings.periodIndex, 2))->setChecked(true);
     filtersLayout->insertWidget(0, segments, 0, Qt::AlignRight);
 
-    auto* detailFooter = new QFrame(filters);
-    detailFooter->setObjectName(QStringLiteral("segments"));
-    m_detailFooter = detailFooter;
-    auto* detailLayout = new QHBoxLayout(detailFooter);
-    detailLayout->setContentsMargins(3, 3, 3, 3);
-    detailLayout->setSpacing(0);
-    m_detailButtons = new QButtonGroup(this);
-    for (int index = 0; index < 2; ++index)
-    {
-        auto* button = new QToolButton(detailFooter);
-        button->setObjectName(QStringLiteral("period"));
-        button->setFixedHeight(23);
-        button->setCheckable(true);
-        m_detailButtons->addButton(button, index);
-        detailLayout->addWidget(button);
-    }
-    detailFooter->hide();
-    filtersLayout->addWidget(detailFooter, 0, Qt::AlignRight);
     m_total = new QLabel(QString::fromUtf8(u8"—"), m_summary);
     m_total->setObjectName(QStringLiteral("total"));
     m_total->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
@@ -601,19 +584,6 @@ void MainWindow::buildInterface()
         m_settings.burnRate = !m_settings.burnRate;
         updateRate();
         saveSettings();
-    });
-    connect(m_detailButtons, QOverload<int>::of(&QButtonGroup::buttonClicked), this, [this](int index)
-    {
-        if (m_view->checkedId() == 0)
-        {
-            m_toolModels = index == 1;
-        }
-        else
-        {
-            m_settings.projectModels = index == 1;
-        }
-        saveSettings();
-        updateDisplay();
     });
     connect(m_list, &QListWidget::itemClicked, this, [this](QListWidgetItem* item)
     {
@@ -667,11 +637,6 @@ void MainWindow::updateDisplay()
     updateRate();
     fitTotal();
     updateList(report);
-    updateDetailFooter();
-    if (m_settings.fitWholeRows)
-    {
-        scheduleScreenSync();
-    }
 }
 
 QVector<UsageTableRow> MainWindow::groupedRows(const UsageReport& report) const
@@ -768,8 +733,8 @@ void MainWindow::updateList(const UsageReport& report)
         item->setData(Qt::UserRole + 6, row.key);
         const bool project = m_view->checkedId() == 2;
         const QVariantList attribution = project
-            ? ReferenceUi::attributionDetails(m_settings.projectModels ? row.models : row.tools,
-                row.usage.total, m_settings.projectModels, m_snapshot->pricingAvailable) : QVariantList();
+            ? ReferenceUi::attributionDetails(row.models,
+                row.usage.total, true, m_snapshot->pricingAvailable) : QVariantList();
         if (project)
         {
             item->setData(Qt::UserRole + 8, attribution);
@@ -782,7 +747,7 @@ void MainWindow::updateList(const UsageReport& report)
             {
                 details = attribution;
             }
-            else if (m_view->checkedId() == 0 && m_toolModels && !row.models.isEmpty())
+            else if (m_view->checkedId() == 0)
             {
                 details = ReferenceUi::attributionDetails(row.models, row.usage.total, true,
                     m_snapshot->pricingAvailable);
@@ -820,21 +785,6 @@ void MainWindow::fitTotal()
     m_total->setFont(font);
 }
 
-void MainWindow::updateDetailFooter()
-{
-    const int view = m_view->checkedId();
-    const bool visible = !m_expandedKey.isEmpty() && (view == 0 || view == 2);
-    m_detailFooter->setVisible(visible);
-    if (!visible)
-    {
-        return;
-    }
-    m_detailButtons->button(0)->setText(view == 0
-        ? QStringLiteral("Tokens") : QString::fromUtf8(u8"工具"));
-    m_detailButtons->button(1)->setText(QString::fromUtf8(u8"模型"));
-    m_detailButtons->button((view == 0 ? m_toolModels : m_settings.projectModels) ? 1 : 0)->setChecked(true);
-}
-
 void MainWindow::updateRate()
 {
     const UsageTotals totals = m_snapshot
@@ -868,8 +818,6 @@ bool MainWindow::eventFilter(QObject* watched, QEvent* event)
 
 void MainWindow::saveSettings()
 {
-    m_settings.periodIndex = m_periods->checkedId();
-    m_settings.viewIndex = m_view->checkedId();
     m_settings.windowGeometry = saveGeometry();
     m_settings.save();
 }
@@ -975,31 +923,6 @@ void MainWindow::syncScreen()
     fitTotal();
     centralWidget()->layout()->activate();
     m_list->doItemsLayout();
-    if (m_settings.fitWholeRows && !m_inSystemMove)
-    {
-        // 用顶部布局和实际条目高度反算窗口，默认最多八条，空间不足时整行收缩。
-        const int chromeHeight = height() - m_list->viewport()->height();
-        const int availableHeight = screen ? screen->availableGeometry().height()
-            : chromeHeight + DefaultVisibleRows * UsageListDelegate::RowHeight;
-        int viewportHeight = 0;
-        for (int row = 0; row < DefaultVisibleRows; ++row)
-        {
-            const int rowHeight = row < m_list->count()
-                ? m_list->sizeHintForRow(row) : UsageListDelegate::RowHeight;
-            if (chromeHeight + viewportHeight + rowHeight > availableHeight)
-            {
-                break;
-            }
-            viewportHeight += rowHeight;
-        }
-        const int fittedHeight = chromeHeight + qMax(UsageListDelegate::RowHeight, viewportHeight);
-        if (height() != fittedHeight)
-        {
-            resize(width(), fittedHeight);
-            centralWidget()->layout()->activate();
-            m_list->doItemsLayout();
-        }
-    }
     m_empty->setGeometry(m_list->viewport()->rect());
     updateWindowRegion();
     updateBackdrop();
@@ -1095,10 +1018,6 @@ bool MainWindow::nativeEvent(const QByteArray& eventType, void* message, long* r
     {
         // 不吞掉消息，由 Qt 应用 Windows 提供的跨屏尺寸，再更新自定义边界。
         scheduleScreenSync();
-    }
-    if (nativeMessage->message == WM_SIZING)
-    {
-        m_settings.fitWholeRows = false;
     }
     if (nativeMessage->message == WM_ENTERSIZEMOVE)
     {

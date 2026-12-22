@@ -11,7 +11,7 @@ int main(int argc, char* argv[])
     QApplication application(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("TokenUsageLite"));
     QCoreApplication::setApplicationName(QStringLiteral("TokenUsageLite"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("0.3.7"));
+    QCoreApplication::setApplicationVersion(QStringLiteral("0.3.8"));
     QApplication::setFont(QFont(QStringLiteral("Microsoft YaHei UI"), 9));
     QApplication::setWindowIcon(MainWindow::applicationIcon());
 
