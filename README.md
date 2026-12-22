@@ -1,12 +1,12 @@
-# TokenUsageLite
+# TokenUsage
 
 Windows x64 精简 Token 用量查看器，采用 C++ / Qt Widgets 界面和原版 Token Monitor v0.110.0 固定的 Tokscale Rust 统计核心。
 
 ## 使用
 
-当前版本为 **0.3.8**，每次启动默认使用 `TOTAL` 和模型视图，主按钮按项目／工具／模型排列；工具和项目固定展开模型分布，不再显示二级切换，也不再随内容自动调整窗口高度。保留0.3.4的刷新性能优化。所有非 ASCII 界面文本使用 `QString::fromUtf8(u8"...")`，不更改系统区域设置或统计数据。
+当前版本为 **0.3.9**，软件、工程、EXE 和发布目录统一命名为 **TokenUsage**，项目目录为 `D:\TokenUsage`。保留 `TOTAL／模型` 启动默认值、固定窗口高度以及0.3.4的刷新性能优化。所有非 ASCII 界面文本使用 `QString::fromUtf8(u8"...")`，不更改系统区域设置或统计数据。
 
-完整解压 `TokenUsageLite-win64.zip`，双击其中的 `TokenUsageLite\TokenUsageLite.exe`。不要只复制 EXE；`engine`、Qt DLL 和插件目录必须一起保留。旧版正在运行时请先关闭旧窗口，再打开新版；用户设置和缓存沿用原位置。如曾启用开机自启，在新版中将自启胶囊关闭再开启一次，以更新到固定启动路径。
+完整解压 `TokenUsage-win64.zip`，双击其中的 `TokenUsage\TokenUsage.exe`。不要只复制 EXE；`engine`、Qt DLL 和插件目录必须一起保留。旧版正在运行时请先关闭旧窗口，再打开新版。首次运行更名版会兼容迁移旧配置及快照；没有旧版本的电脑直接使用新名称目录。
 
 - 左上角 `Σ.` 与右上角自启开关位于同一行。下一行左侧恢复 `TOTAL TOKENS` 标题。
 - **DAY / MONTH / TOTAL** 分别为今日、本月、累计，位于自启开关下方。**项目／工具／模型** 三个并排互斥按钮放在时间范围组正下方的右侧控制区。每次启动固定选中 `TOTAL` 和模型，不沿用上次关闭时的时间范围及视图。
@@ -64,7 +64,13 @@ Windows x64 精简 Token 用量查看器，采用 C++ / Qt Widgets 界面和原�
 
 ## 本地数据
 
-界面设置使用 Qt 用户级 INI；本工具的统计快照位于 `%LOCALAPPDATA%\TokenUsageLite\TokenUsageLite`。快照可能包含会话标识、模型和项目路径，应按私人文件保存。
+界面设置使用 Qt 用户级 INI，组织名和应用名均为 `TokenUsage`；本工具的统计快照位于 `%LOCALAPPDATA%\TokenUsage\TokenUsage`。快照可能包含会话标识、模型和项目路径，应按私人文件保存。
+
+### 从旧名称迁移
+
+首次运行时，在新配置不存在的前提下，将旧 `TokenUsageLite` 用户配置和 `ProjectRoots` 项目历史映射迁入新组织名；将旧 `%LOCALAPPDATA%\TokenUsageLite\TokenUsageLite` 中的 `last-usage.json`、`last-refresh-performance.json` 复制到新目录，不覆盖已有的新文件，也不删除旧配置及快照原件。
+
+旧名称的自启原本开启时，迁移为 `TokenUsage` 启动项并指向当前 `TokenUsage.exe`，清除旧名称启动项；已有的新名称启动项保持优先。旧自启原本关闭时不会自动开启。Tokscale 的共享价格和解析缓存目录保持不变，旧的私有 `scanner` 缓存不再复制。
 
 ### 费用修正与价格初始化
 
@@ -89,7 +95,7 @@ Windows x64 精简 Token 用量查看器，采用 C++ / Qt Widgets 界面和原�
 - 扫描和快照读取只处理 `today`、`month`、`allTime`，不再生成或解析界面未使用的其他4个范围。旧版7范围快照可直接读取，无需删除缓存。
 - 本程序不会在用量扫描进行中启动新的价格下载；待该次扫描发布后再处理延后的价格维护。外部程序或已经运行的价格任务仍可能改变共享目录，因此继续保留扫描前后的价格版本一致性校验，必要时完整重计价。
 - 仅在全部3个范围成功解析并保存后发布新快照；失败时保留上次成功数据。Token、美元、项目归属及速度计时分项沿用原有口径。
-- 最近一次成功刷新的分段耗时覆盖保存到 `%LOCALAPPDATA%\TokenUsageLite\TokenUsageLite\last-refresh-performance.json`，包括启动快照读取、来源检查、统计核心、结果处理、快照保存及后端总耗时。该文件不含项目路径、会话内容或账号信息；不添加界面说明文字，也不持续积累日志。
+- 最近一次成功刷新的分段耗时覆盖保存到 `%LOCALAPPDATA%\TokenUsage\TokenUsage\last-refresh-performance.json`，包括启动快照读取、来源检查、统计核心、结果处理、快照保存及后端总耗时。该文件不含项目路径、会话内容或账号信息；不添加界面说明文字，也不持续积累日志。
 
 本机离线性能测量（不是其他电脑的速度保证）：
 
@@ -107,7 +113,7 @@ Windows x64 精简 Token 用量查看器，采用 C++ / Qt Widgets 界面和原�
 本机默认 Qt 5.12.9 MSVC2017 x64、Visual Studio 2017 C++ 工具链、CMake 3.16+，需要 PowerShell 7+。打包时从本机 Visual Studio 2026 的可再分发目录复制新版兼容 VC 运行 DLL，分别放在主程序和扫描器旁：
 
 ```powershell
-pwsh -File D:\TokenUsageLite\scripts\build.ps1
+pwsh -File D:\TokenUsage\scripts\build.ps1
 ```
 
 脚本优先使用项目内固定扫描器；若不存在，优先复制本机 Token Monitor 的扫描器，否则下载固定发布版本，并核对 SHA-256。它仅执行 Release 编译和 Qt 依赖打包，不执行测试、不启动统计程序、不修改开机启动项。
@@ -116,11 +122,11 @@ pwsh -File D:\TokenUsageLite\scripts\build.ps1
 
 可通过 `-QtRoot`、`-VsRoot`、`-CMake`、`-RuntimeDir` 覆盖工具和运行库目录。默认发布路径固定，不再把版本号放入目录名：
 
-- `dist\TokenUsageLite\TokenUsageLite.exe`
-- `dist\TokenUsageLite-win64.zip`
-- `dist\TokenUsageLite-source.zip`（包含图标、图标生成脚本及 DPI 清单，不含参考仓库和扫描器二进制；构建脚本按固定清单准备扫描器）
+- `dist\TokenUsage\TokenUsage.exe`
+- `dist\TokenUsage-win64.zip`
+- `dist\TokenUsage-source.zip`（包含图标、图标生成脚本及 DPI 清单，不含参考仓库和扫描器二进制；构建脚本按固定清单准备扫描器）
 
-完整打包成功后，脚本仅清理 `dist` 中名称匹配本项目历史发布规则的旧运行目录、运行压缩包和源码压缩包，不删除源码、构建目录、参考仓库或用户缓存。`-PackageName` 可覆盖本次名称，但仍只保留本次产物。重新打包前应关闭正在使用的发布目录中的程序。
+完整打包成功后，脚本仅清理 `dist` 中名称匹配本项目新旧名称历史发布规则的旧运行目录、运行压缩包和源码压缩包，不删除源码、构建目录、参考仓库或用户缓存。`-PackageName` 可覆盖本次名称，但仍只保留本次产物。重新打包前应关闭正在使用的发布目录中的程序。
 
 源码位于 `src`；`reference\token-monitor` 是只读开发参考，不参与运行。扫描核心的版本、源码仓库和哈希见 `third_party\tokscale\manifest.json`。
 

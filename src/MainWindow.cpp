@@ -242,7 +242,7 @@ MainWindow::MainWindow(QWidget* parent)
     m_screenSyncTimer = new QTimer(this);
     m_screenSyncTimer->setSingleShot(true);
     connect(m_screenSyncTimer, &QTimer::timeout, this, &MainWindow::syncScreen);
-    setWindowTitle(QStringLiteral("TokenUsageLite"));
+    setWindowTitle(QStringLiteral("TokenUsage"));
     setWindowIcon(applicationIcon());
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint
         | Qt::WindowMinimizeButtonHint | Qt::WindowCloseButtonHint);

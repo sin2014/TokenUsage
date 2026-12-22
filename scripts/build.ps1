@@ -5,7 +5,7 @@ param(
     [string]$VsRoot = 'C:\Program Files (x86)\Microsoft Visual Studio\2017\Community',
     [string]$CMake = 'C:\Program Files\CMake\bin\cmake.exe',
     [string]$RuntimeDir = 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Redist\MSVC\14.51.36231\x64\Microsoft.VC145.CRT',
-    [string]$PackageName = 'TokenUsageLite'
+    [string]$PackageName = 'TokenUsage'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -60,9 +60,9 @@ if ($LASTEXITCODE -ne 0) {
 $releaseRoot = Join-Path $root 'dist'
 $dist = Join-Path $releaseRoot $PackageName
 New-Item -ItemType Directory -Path $dist -Force | Out-Null
-Copy-Item -LiteralPath (Join-Path $build 'TokenUsageLite.exe') -Destination $dist
+Copy-Item -LiteralPath (Join-Path $build 'TokenUsage.exe') -Destination $dist
 Copy-Item -LiteralPath (Join-Path $build 'engine') -Destination $dist -Recurse -Force
-& (Join-Path $QtRoot 'bin\windeployqt.exe') --release --compiler-runtime --no-translations (Join-Path $dist 'TokenUsageLite.exe')
+& (Join-Path $QtRoot 'bin\windeployqt.exe') --release --compiler-runtime --no-translations (Join-Path $dist 'TokenUsage.exe')
 if ($LASTEXITCODE -ne 0) {
     throw 'Qt 运行依赖打包失败。'
 }
@@ -90,13 +90,13 @@ finally {
 }
 $keepNames = @($PackageName, "$PackageName-win64.zip", "$PackageName-source.zip")
 $obsolete = @(Get-ChildItem -LiteralPath $releaseRoot | Where-Object {
-    $_.Name -match '^TokenUsageLite(?:-\d+\.\d+\.\d+(?:-[a-z0-9-]+)?)?(?:-(?:win64|source)\.zip)?$' -and
+    $_.Name -match '^TokenUsage(?:Lite)?(?:-\d+\.\d+\.\d+(?:-[a-z0-9-]+)?)?(?:-(?:win64|source)\.zip)?$' -and
         $_.Name -notin $keepNames
 })
 foreach ($item in $obsolete) {
     Remove-Item -LiteralPath $item.FullName -Recurse -Force
 }
 Write-Host "已清理旧发布产物：$($obsolete.Count) 项，仅保留本次运行目录及运行／源码压缩包。"
-Write-Host "程序：$(Join-Path $dist 'TokenUsageLite.exe')"
+Write-Host "程序：$(Join-Path $dist 'TokenUsage.exe')"
 Write-Host "压缩包：$archive"
 Write-Host "源码包：$sourceArchive"

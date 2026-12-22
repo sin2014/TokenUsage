@@ -296,7 +296,7 @@ QString UsageReport::resolveProjectRoot(const QString& path)
 
 UsageProjectResolver::UsageProjectResolver()
     : m_remembered(QSettings::IniFormat, QSettings::UserScope,
-        QStringLiteral("TokenUsageLite"), QStringLiteral("ProjectRoots"))
+        QStringLiteral("TokenUsage"), QStringLiteral("ProjectRoots"))
 {
 }
 

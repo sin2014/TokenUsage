@@ -12,6 +12,7 @@ struct AppSettings
     QByteArray windowGeometry;
 
     static AppSettings load();
+    static void migrateLegacyData();
     void save() const;
     static QString defaultHome();
     static bool startWithWindows();
