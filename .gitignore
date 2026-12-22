@@ -1,0 +1,5 @@
+build/
+dist/
+reference/
+third_party/tokscale/tokscale.exe
+*.user

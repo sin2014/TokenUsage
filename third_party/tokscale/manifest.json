@@ -1,0 +1,13 @@
+{
+    "reference": "Token Monitor v0.110.0",
+    "referenceCommit": "3a328036ffe32c01ca8d09579b058ad5d0acc9b6",
+    "repository": "https://github.com/Javis603/tokscale",
+    "upstream": "https://github.com/junhoyeo/tokscale",
+    "version": "4.26.0",
+    "commit": "22a7cc08825fc5c005184c3d3a0f58683ee6c8b3",
+    "tag": "token-monitor-22a7cc08",
+    "downloadUrl": "https://github.com/Javis603/tokscale/releases/download/token-monitor-22a7cc08/tokscale-win32-x64.exe",
+    "sha256": "a9705954737e5b0d93cc21f92549f598ca4892f0ba24b6499474c3a0a06de78c",
+    "license": "MIT",
+    "clients": ["claude", "codex", "opencode"]
+}

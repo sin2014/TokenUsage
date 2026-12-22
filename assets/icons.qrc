@@ -1,0 +1,34 @@
+<RCC>
+    <qresource prefix="/app">
+        <file alias="application.ico">application.ico</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file alias="claude.svg">icons/claude.svg</file>
+        <file alias="codex.svg">icons/codex.svg</file>
+        <file alias="opencode.svg">icons/opencode.svg</file>
+        <file alias="cursor.svg">icons/cursor.svg</file>
+        <file alias="ernie.svg">icons/ernie.svg</file>
+        <file alias="gemini.svg">icons/gemini.svg</file>
+        <file alias="grok.svg">icons/grok.svg</file>
+        <file alias="deepseek.svg">icons/deepseek.svg</file>
+        <file alias="nvidia.svg">icons/nvidia.svg</file>
+        <file alias="meta.svg">icons/meta.svg</file>
+        <file alias="mistral.svg">icons/mistral.svg</file>
+        <file alias="qwen.svg">icons/qwen.svg</file>
+        <file alias="kimi.svg">icons/kimi.svg</file>
+        <file alias="zai.svg">icons/zai.svg</file>
+        <file alias="cohere.svg">icons/cohere.svg</file>
+        <file alias="xiaomi.svg">icons/xiaomi.svg</file>
+        <file alias="minimax.svg">icons/minimax.svg</file>
+        <file alias="doubao.svg">icons/doubao.svg</file>
+        <file alias="stepfun.svg">icons/stepfun.svg</file>
+        <file alias="hunyuan.svg">icons/hunyuan.svg</file>
+        <file alias="devin.svg">icons/devin.svg</file>
+        <file alias="thinkingmachines.svg">icons/thinkingmachines.svg</file>
+        <file alias="token-monitor.svg">icons/token-monitor.svg</file>
+        <file alias="views/tool.svg">icons/views/tool.svg</file>
+        <file alias="views/model.svg">icons/views/model.svg</file>
+        <file alias="views/project.svg">icons/views/project.svg</file>
+        <file alias="views/project-row.svg">icons/views/project-row.svg</file>
+    </qresource>
+</RCC>
