@@ -130,11 +130,19 @@ pwsh -File D:\TokenUsage\scripts\build.ps1
 
 源码位于 `src`；`reference\token-monitor` 是只读开发参考，不参与运行。扫描核心的版本、源码仓库和哈希见 `third_party\tokscale\manifest.json`。
 
-## 本地版本控制
+## 版本控制
+
+公开源码仓库：[sin2014/TokenUsage](https://github.com/sin2014/TokenUsage)。
 
 项目根目录使用本地 Git 管理源码、图标资源、脚本、许可证和文档。`build`、`dist`、只读参考仓库以及统计核心二进制不进入版本库；固定核心的版本和校验值由清单管理。文本使用 LF 换行，图片和 ICO 按二进制保存。
 
 发布目录只保留最新版，后续源码历史由本地提交保存。构建脚本不会自动提交代码，也不设置远程仓库或执行推送。
+
+## 开源协议
+
+本项目原创代码采用 [MIT License](LICENSE)，允许商用、修改和再分发，但须保留版权及许可声明。
+
+该协议不替代第三方组件和资源各自的许可证。Token Monitor、Tokscale 及图标的原始版权和许可声明继续保留；Qt 动态库按适用的 LGPLv3 条款分发，厂商名称和商标归各自权利人所有。
 
 ## 第三方许可
 

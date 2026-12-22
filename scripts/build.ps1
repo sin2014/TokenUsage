@@ -70,13 +70,13 @@ foreach ($runtime in Get-ChildItem -LiteralPath $RuntimeDir -Filter '*.dll' -Fil
     Copy-Item -LiteralPath $runtime.FullName -Destination $dist
     Copy-Item -LiteralPath $runtime.FullName -Destination (Join-Path $dist 'engine')
 }
-Copy-Item -LiteralPath (Join-Path $root 'README.md'), (Join-Path $root 'THIRD_PARTY_NOTICES.md') -Destination $dist
+Copy-Item -LiteralPath (Join-Path $root 'README.md'), (Join-Path $root 'LICENSE'), (Join-Path $root 'THIRD_PARTY_NOTICES.md') -Destination $dist
 Copy-Item -LiteralPath (Join-Path $root 'licenses') -Destination $dist -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $root 'third_party\tokscale\manifest.json') -Destination (Join-Path $dist 'engine\manifest.json')
 $archive = Join-Path $root "dist\$PackageName-win64.zip"
 Compress-Archive -Path $dist -DestinationPath $archive -Force
 $sourceArchive = Join-Path $root "dist\$PackageName-source.zip"
-$sourceItems = @('src', 'assets', 'resources', 'scripts', 'licenses', 'CMakeLists.txt', '.gitignore', '.gitattributes', 'README.md', 'THIRD_PARTY_NOTICES.md') |
+$sourceItems = @('src', 'assets', 'resources', 'scripts', 'licenses', 'CMakeLists.txt', '.gitignore', '.gitattributes', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md') |
     ForEach-Object { Join-Path $root $_ }
 Compress-Archive -LiteralPath $sourceItems -DestinationPath $sourceArchive -Force
 Add-Type -AssemblyName System.IO.Compression.FileSystem
